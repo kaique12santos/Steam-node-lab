@@ -1,0 +1,2 @@
+# Steam-node-lab
+O `steam-node-lab` é um laboratório de engenharia de software e pesquisa de trade-offs para o ecossistema JavaScript/TypeScript. O objetivo é implementar a **mesma API de referência (domínio simplificado da Steam)** em diferentes frameworks, linguagens (JS/TS) e runtimes (Node.js V8, Bun, Deno, Next.js), submetendo todas as implementações à mesma régua automatizada de testes de contrato, carga, consumo de recursos e complexidade.
