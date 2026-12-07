@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# SQLite databases & journals
+database/.data/*.db
+database/.data/*.sqlite
+database/.data/*.db-wal
+database/.data/*.db-shm
+!database/.data/.gitkeep
+
+*.db
+*.sqlite
+*.db-wal
+*.db-shm
+
+# Environment variables
+.env
+.env.*
+
+# Build & coverage artifacts
+dist/
+build/
+.next/
+coverage/
+
+# OS metadata
+.DS_Store
+Thumbs.db

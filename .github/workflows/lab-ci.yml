@@ -1,0 +1,56 @@
+name: Steam Node Lab CI
+
+on:
+  workflow_dispatch:
+    inputs:
+      stack:
+        description: 'Stack path relative to implementations/ (ex: lv1-node-js/01-node-http)'
+        required: false
+        type: string
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  contract-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install contract test dependencies
+        run: |
+          if [ -f verification-lab/01-contract-tests/package-lock.json ]; then
+            npm ci --prefix verification-lab/01-contract-tests
+          else
+            npm install --prefix verification-lab/01-contract-tests
+          fi
+
+      - name: Run contract tests for requested stack
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.stack != '' }}
+        run: node scripts/lab.mjs test "${{ inputs.stack }}"
+
+      - name: Detect and test all implementations
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.stack == '' }}
+        run: |
+          shopt -s nullglob
+          dockerfiles=(implementations/*/*/Dockerfile)
+          if [ ${#dockerfiles[@]} -eq 0 ]; then
+            echo "No implementations with a Dockerfile found under implementations/*/*. Skipping stack tests."
+            exit 0
+          fi
+
+          for dockerfile in "${dockerfiles[@]}"; do
+            stack_dir="$(dirname "$dockerfile")"
+            stack_path="${stack_dir#implementations/}"
+            echo "::group::Testing stack: $stack_path"
+            node scripts/lab.mjs test "$stack_path"
+            echo "::endgroup::"
+          done

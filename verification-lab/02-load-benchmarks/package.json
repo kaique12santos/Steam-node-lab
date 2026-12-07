@@ -1,0 +1,12 @@
+{
+  "name": "steam-lab-load-benchmarks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bench:read": "node scripts/read-catalog.mjs"
+  },
+  "dependencies": {
+    "autocannon": "^8.0.0"
+  }
+}

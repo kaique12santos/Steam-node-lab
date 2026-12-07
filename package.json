@@ -1,0 +1,15 @@
+{
+  "name": "steam-node-lab",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Laboratório de engenharia de software e pesquisa de trade-offs para o ecossistema JavaScript/TypeScript.",
+  "type": "module",
+  "scripts": {
+    "seed:generate": "node database/generate-seed.mjs",
+    "lab": "node scripts/lab.mjs",
+    "lab:reset-db": "node scripts/lab.mjs reset-db"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

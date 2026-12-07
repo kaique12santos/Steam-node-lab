@@ -1,0 +1,406 @@
+openapi: 3.0.3
+info:
+  title: Steam Node Lab API
+  version: 1.0.0
+  description: |
+    API de referência (domínio simplificado da Steam) utilizada como contrato único
+    para todas as implementações do repositório steam-node-lab.
+    Todas as implementações devem escutar em `process.env.PORT || 3000`.
+
+servers:
+  - url: http://localhost:3000
+    description: Container Docker local (ou CI)
+
+paths:
+  /health:
+    get:
+      summary: Healthcheck da aplicação
+      responses:
+        '200':
+          description: Aplicação saudável e pronta para receber requisições
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    example: ok
+
+  /games:
+    get:
+      summary: Lista jogos do catálogo com filtros e paginação
+      parameters:
+        - name: genre
+          in: query
+          required: false
+          schema:
+            type: string
+          description: Filtra por gênero exato (ex. RPG, Action, Indie)
+        - name: maxPrice
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+          description: Preço máximo em centavos
+        - name: onSale
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: ['true', 'false']
+          description: Filtra por jogos em promoção (`true` ou `false`)
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Lista paginada de jogos
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Game'
+                  meta:
+                    $ref: '#/components/schemas/PaginationMeta'
+        '400':
+          description: Parâmetros de consulta inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /users/{id}:
+    get:
+      summary: Obtém dados de um usuário
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      responses:
+        '200':
+          description: Usuário encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '404':
+          description: Usuário não encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /users/{id}/wallet:
+    post:
+      summary: Adiciona saldo à carteira do usuário
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount_cents]
+              properties:
+                amount_cents:
+                  type: integer
+                  minimum: 1
+      responses:
+        '200':
+          description: Saldo atualizado com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          description: Valor inválido (ex. negativo, zero ou não inteiro)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Usuário não encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /users/{id}/cart:
+    get:
+      summary: Lista os itens no carrinho do usuário e o total em centavos
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      responses:
+        '200':
+          description: Carrinho do usuário
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, total_cents]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/CartItem'
+                  total_cents:
+                    type: integer
+                    minimum: 0
+        '404':
+          description: Usuário não encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    post:
+      summary: Adiciona um jogo ao carrinho do usuário
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [game_id]
+              properties:
+                game_id:
+                  type: integer
+                  minimum: 1
+      responses:
+        '201':
+          description: Jogo adicionado ao carrinho
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [user_id, game_id]
+                properties:
+                  user_id:
+                    type: integer
+                  game_id:
+                    type: integer
+        '400':
+          description: Payload inválido
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Usuário ou jogo não encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Jogo já está no carrinho ou já pertence à biblioteca do usuário
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /users/{id}/cart/{gameId}:
+    delete:
+      summary: Remove um jogo do carrinho do usuário
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+        - name: gameId
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        '204':
+          description: Item removido do carrinho
+        '404':
+          description: Usuário ou item no carrinho não encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /users/{id}/checkout:
+    post:
+      summary: Finaliza a compra dos itens no carrinho em transação atômica
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      responses:
+        '201':
+          description: Compra concluída com sucesso
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [purchased_games, total_paid_cents, remaining_balance_cents]
+                properties:
+                  purchased_games:
+                    type: array
+                    items:
+                      type: integer
+                  total_paid_cents:
+                    type: integer
+                    minimum: 0
+                  remaining_balance_cents:
+                    type: integer
+                    minimum: 0
+        '400':
+          description: Carrinho vazio
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Usuário não encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '409':
+          description: Um ou mais jogos do carrinho já estão na biblioteca
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Saldo insuficiente para concluir o checkout
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /users/{id}/library:
+    get:
+      summary: Lista os jogos comprados na biblioteca do usuário
+      parameters:
+        - $ref: '#/components/parameters/UserId'
+      responses:
+        '200':
+          description: Biblioteca do usuário
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/LibraryItem'
+        '404':
+          description: Usuário não encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  parameters:
+    UserId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+
+  schemas:
+    Game:
+      type: object
+      required: [id, title, genre, price_cents, release_year, is_on_sale]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        genre:
+          type: string
+        price_cents:
+          type: integer
+        release_year:
+          type: integer
+        is_on_sale:
+          type: boolean
+
+    PaginationMeta:
+      type: object
+      required: [page, limit, total, totalPages]
+      properties:
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+        totalPages:
+          type: integer
+
+    User:
+      type: object
+      required: [id, username, balance_cents]
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        balance_cents:
+          type: integer
+        created_at:
+          type: string
+
+    CartItem:
+      type: object
+      required: [game_id, title, genre, price_cents]
+      properties:
+        game_id:
+          type: integer
+        title:
+          type: string
+        genre:
+          type: string
+        price_cents:
+          type: integer
+        added_at:
+          type: string
+
+    LibraryItem:
+      type: object
+      required: [game_id, title, genre, price_paid_cents]
+      properties:
+        game_id:
+          type: integer
+        title:
+          type: string
+        genre:
+          type: string
+        price_paid_cents:
+          type: integer
+        purchased_at:
+          type: string
+
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
