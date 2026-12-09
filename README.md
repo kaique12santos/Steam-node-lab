@@ -84,3 +84,4 @@ npm run lab -- bench <caminho-stack>
 | Level | Stack | Runtime | RPS Leitura | p99 (ms) | RAM (MB) | LOC | Ficha Técnica |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
 | Level 1 | `01-node-http` | Node 22 (V8) | 216.4 req/s | 1012 ms | — | — | [Ficha](./implementations/lv1-node-js/01-node-http/README.md) |
+| Level 1 | `02-express` | Node 22 (V8) | 170.2 req/s | 1442 ms | — | — | [Ficha](./implementations/lv1-node-js/02-express/README.md) |
