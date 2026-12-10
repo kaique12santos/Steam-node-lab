@@ -86,3 +86,6 @@ npm run lab -- bench <caminho-stack>
 | Level 1 | `01-node-http` | Node 22 (V8) | 216.4 req/s | 1012 ms | — | — | [Ficha](./implementations/lv1-node-js/01-node-http/README.md) |
 | Level 1 | `02-express` | Node 22 (V8) | 170.2 req/s | 1442 ms | — | — | [Ficha](./implementations/lv1-node-js/02-express/README.md) |
 | Level 1 | `03-fastify` | Node 22 (V8) | 195.14 req/s | 1677 ms | — | — | [Ficha](./implementations/lv1-node-js/03-fastify/README.md) |
+| Level 1 | `01-node-http` | Node 26 (V8) | 289.87 req/s | 389 ms | — | — | [Ficha](./implementations/lv1-node-js/01-node-http/README.md) |
+| Level 1 | `02-express` | Node 26 (V8) | 248.60 req/s | 685 ms | — | — | [Ficha](./implementations/lv1-node-js/02-express/README.md) |
+| Level 1 | `03-fastify` | Node 26 (V8) | 274.67 req/s | 590 ms | — | — | [Ficha](./implementations/lv1-node-js/03-fastify/README.md) |
