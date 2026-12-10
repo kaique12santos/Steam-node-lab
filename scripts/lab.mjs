@@ -265,8 +265,11 @@ function runDx(extraArgs = []) {
     throw new Error(`DX metrics script not found: ${dxScript}`);
   }
 
+  const hasTarget = extraArgs.some((arg) => !arg.startsWith('--') || arg === '--all');
+  const finalArgs = hasTarget ? extraArgs : ['--all', ...extraArgs];
+
   console.log('\nRunning DX metrics...');
-  runCommand(process.execPath, [dxScript, ...extraArgs]);
+  runCommand(process.execPath, [dxScript, ...finalArgs]);
 }
 
 async function main() {

@@ -55,4 +55,4 @@ jobs:
             echo "::endgroup::"
           done
       - name: Run DX metrics
-        run: node scripts/lab.mjs dx
+        run: node scripts/lab.mjs dx --all
