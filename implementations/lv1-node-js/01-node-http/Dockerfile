@@ -11,4 +11,6 @@ ENV DATABASE_PATH=/data/steam.db
 
 EXPOSE 3000
 
+USER node
+
 CMD ["node", "src/server.js"]

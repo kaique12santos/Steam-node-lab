@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { chmodSync, existsSync, mkdirSync, readFileSync, rmSync } from 'node:fs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '..');
@@ -102,6 +103,16 @@ function resetDb() {
         stdio: ['pipe', 'inherit', 'inherit'],
       }
     );
+  }
+
+  if (process.platform !== 'win32') {
+    chmodSync(DATA_DIR, 0o777);
+    for (const suffix of ['', '-wal', '-shm']) {
+      const filePath = `${DB_PATH}${suffix}`;
+      if (existsSync(filePath)) {
+        chmodSync(filePath, 0o666);
+      }
+    }
   }
 
   console.log(`Database ready at ${DB_PATH}`);
