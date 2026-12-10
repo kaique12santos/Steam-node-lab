@@ -25,7 +25,8 @@ function printUsage() {
 Examples:
   node scripts/lab.mjs reset-db
   node scripts/lab.mjs test lv1-node-js/01-node-http
-  node scripts/lab.mjs bench lv1-node-js/01-node-http`);
+  node scripts/lab.mjs bench lv1-node-js/01-node-http
+  node scripts/lab.mjs dx --save`);
 }
 
 function runCommand(cmd, args, options = {}) {
@@ -258,8 +259,19 @@ async function runBench(stackArg) {
   });
 }
 
+function runDx(extraArgs = []) {
+  const dxScript = join(REPO_ROOT, 'verification-lab', '04-dx-metrics', 'measure.mjs');
+  if (!existsSync(dxScript)) {
+    throw new Error(`DX metrics script not found: ${dxScript}`);
+  }
+
+  console.log('\nRunning DX metrics...');
+  runCommand(process.execPath, [dxScript, ...extraArgs]);
+}
+
 async function main() {
-  const [command, stackArg] = process.argv.slice(2);
+  const [command, ...args] = process.argv.slice(2);
+  const [stackArg] = args;
 
   switch (command) {
     case 'reset-db':
@@ -270,6 +282,9 @@ async function main() {
       break;
     case 'bench':
       await runBench(stackArg);
+      break;
+    case 'dx':
+      runDx(args);
       break;
     default:
       printUsage();

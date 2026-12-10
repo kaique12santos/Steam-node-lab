@@ -1,0 +1,9 @@
+{
+  "name": "steam-node-lab-dx-metrics",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "measure": "node measure.mjs"
+  }
+}

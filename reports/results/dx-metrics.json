@@ -1,0 +1,50 @@
+{
+  "generatedAt": "2026-12-10T21:24:41.103Z",
+  "nodeVersion": "v26.15.0",
+  "results": [
+    {
+      "stack": "lv1-node-js/01-node-http",
+      "sourceFiles": 8,
+      "sloc": 351,
+      "totalLines": 427,
+      "directDeps": 0,
+      "devDeps": 0,
+      "transitivePackages": 0,
+      "configFilesCount": 2,
+      "configFiles": [
+        "Dockerfile",
+        "package.json"
+      ]
+    },
+    {
+      "stack": "lv1-node-js/02-express",
+      "sourceFiles": 7,
+      "sloc": 318,
+      "totalLines": 394,
+      "directDeps": 1,
+      "devDeps": 0,
+      "transitivePackages": 65,
+      "configFilesCount": 3,
+      "configFiles": [
+        ".dockerignore",
+        "Dockerfile",
+        "package.json"
+      ]
+    },
+    {
+      "stack": "lv1-node-js/03-fastify",
+      "sourceFiles": 7,
+      "sloc": 365,
+      "totalLines": 439,
+      "directDeps": 1,
+      "devDeps": 0,
+      "transitivePackages": 48,
+      "configFilesCount": 3,
+      "configFiles": [
+        ".dockerignore",
+        "Dockerfile",
+        "package.json"
+      ]
+    }
+  ]
+}

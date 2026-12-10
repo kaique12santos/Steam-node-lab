@@ -20,8 +20,9 @@
 | **Latência máxima** | 7619 ms |
 | **RAM RSS (repouso / carga)** | *Pendente (`03-resource-profiler`)* |
 | **Cold Start** | *Pendente (`03-resource-profiler`)* |
-| **Ficheiros (`src/`) / LOC** | 7 ficheiros / *LOC pendente (`04-dx-metrics`)* |
-| **Pacotes (`node_modules`)** | *Pendente (`04-dx-metrics`)* |
+| **Arquivos (`src/`) / SLOC** | 7 arquivos / 318 SLOC (394 linhas totais) |
+| **Dependências / Pacotes (Lock)** | 1 direta / 65 pacotes |
+| **Arquivos de Config** | 3 |
 
 ## Trade-offs Observados na Prática
 - **Onde brilhou:**

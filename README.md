@@ -89,3 +89,11 @@ npm run lab -- bench <caminho-stack>
 | Level 1 | `01-node-http` | Node 26 (V8) | 289.87 req/s | 389 ms | — | — | [Ficha](./implementations/lv1-node-js/01-node-http/README.md) |
 | Level 1 | `02-express` | Node 26 (V8) | 248.60 req/s | 685 ms | — | — | [Ficha](./implementations/lv1-node-js/02-express/README.md) |
 | Level 1 | `03-fastify` | Node 26 (V8) | 274.67 req/s | 590 ms | — | — | [Ficha](./implementations/lv1-node-js/03-fastify/README.md) |
+
+## Métricas de DX (`04-dx-metrics`)
+
+| Level | Stack | Arquivos (`src/`) | SLOC | Linhas Totais | Deps | DevDeps | Pacotes (Lock) | Configs |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Level 1 | `01-node-http` | 8 | 351 | 427 | 0 | 0 | 0 | 2 |
+| Level 1 | `02-express` | 7 | 318 | 394 | 1 | 0 | 65 | 3 |
+| Level 1 | `03-fastify` | 7 | 365 | 439 | 1 | 0 | 48 | 3 |
