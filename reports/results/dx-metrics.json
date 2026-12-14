@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T21:24:41.103Z",
+  "generatedAt": "2026-12-14T21:31:27.075Z",
   "nodeVersion": "v26.15.0",
   "results": [
     {
@@ -44,6 +44,22 @@
         ".dockerignore",
         "Dockerfile",
         "package.json"
+      ]
+    },
+    {
+      "stack": "lv2-typescript-ecosystems/01-fastify-ts",
+      "sourceFiles": 6,
+      "sloc": 538,
+      "totalLines": 625,
+      "directDeps": 3,
+      "devDeps": 2,
+      "transitivePackages": 53,
+      "configFilesCount": 4,
+      "configFiles": [
+        ".dockerignore",
+        "Dockerfile",
+        "package.json",
+        "tsconfig.json"
       ]
     }
   ]
