@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T19:43:24.077Z",
+  "generatedAt": "2026-12-15T21:18:20.521Z",
   "nodeVersion": "v26.15.0",
   "results": [
     {
@@ -74,6 +74,23 @@
       "configFiles": [
         ".dockerignore",
         "Dockerfile",
+        "package.json",
+        "tsconfig.json"
+      ]
+    },
+    {
+      "stack": "lv2-typescript-ecosystems/03-nestjs",
+      "sourceFiles": 16,
+      "sloc": 501,
+      "totalLines": 589,
+      "directDeps": 7,
+      "devDeps": 2,
+      "transitivePackages": 105,
+      "configFilesCount": 5,
+      "configFiles": [
+        ".dockerignore",
+        "Dockerfile",
+        "nest-cli.json",
         "package.json",
         "tsconfig.json"
       ]
