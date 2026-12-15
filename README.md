@@ -90,6 +90,7 @@ npm run lab -- bench <caminho-stack>
 | Level 1 | `02-express` | Node 26 (V8) | 248.60 req/s | 685 ms | — | — | [Ficha](./implementations/lv1-node-js/02-express/README.md) |
 | Level 1 | `03-fastify` | Node 26 (V8) | 274.67 req/s | 590 ms | — | — | [Ficha](./implementations/lv1-node-js/03-fastify/README.md) |
 | Level 2 | `01-fastify-ts` | Node 26 (V8) | 273.34 req/s | 393 ms | — | — | [Ficha](./implementations/lv2-typescript-ecosystems/01-fastify-ts/README.md) |
+| Level 2 | `02-hono-ts` | Node 26 (V8) | 284.74 req/s | 471 ms | — | — | [Ficha](./implementations/lv2-typescript-ecosystems/02-hono-ts/README.md) |
 
 ## Métricas de DX (`04-dx-metrics`)
 
@@ -99,3 +100,4 @@ npm run lab -- bench <caminho-stack>
 | Level 1 | `02-express` | 7 | 318 | 394 | 1 | 0 | 65 | 3 |
 | Level 1 | `03-fastify` | 7 | 365 | 439 | 1 | 0 | 48 | 3 |
 | Level 2 | `01-typescript` | 6 | 538 | 625 | 3 | 2 | 53 | 4 |
+| Level 2 | `02-hono-ts` | 7 | 405 | 494 | 3 | 2 | 6 | 4 |

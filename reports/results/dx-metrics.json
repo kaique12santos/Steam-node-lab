@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T21:31:27.075Z",
+  "generatedAt": "2026-12-15T19:43:24.077Z",
   "nodeVersion": "v26.15.0",
   "results": [
     {
@@ -54,6 +54,22 @@
       "directDeps": 3,
       "devDeps": 2,
       "transitivePackages": 53,
+      "configFilesCount": 4,
+      "configFiles": [
+        ".dockerignore",
+        "Dockerfile",
+        "package.json",
+        "tsconfig.json"
+      ]
+    },
+    {
+      "stack": "lv2-typescript-ecosystems/02-hono-ts",
+      "sourceFiles": 7,
+      "sloc": 405,
+      "totalLines": 494,
+      "directDeps": 3,
+      "devDeps": 2,
+      "transitivePackages": 6,
       "configFilesCount": 4,
       "configFiles": [
         ".dockerignore",
