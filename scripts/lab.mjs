@@ -282,6 +282,22 @@ function runDx(extraArgs = []) {
   runCommand(process.execPath, [dxScript, ...finalArgs]);
 }
 
+function runProfile(extraArgs = []) {
+  const profileScript = join(
+    REPO_ROOT,
+    'verification-lab',
+    '03-resource-profiler',
+    'profile.mjs'
+  );
+  if (!existsSync(profileScript)) {
+    throw new Error(`Resource profiler script not found: ${profileScript}`);
+  }
+
+  console.log('\nRunning resource profiler...');
+  runCommand(process.execPath, [profileScript, ...extraArgs]);
+}
+
+
 async function main() {
   const [command, ...args] = process.argv.slice(2);
   const [stackArg] = args;
@@ -298,6 +314,9 @@ async function main() {
       break;
     case 'dx':
       runDx(args);
+      break;
+    case 'profile':
+      runProfile(args);
       break;
     default:
       printUsage();

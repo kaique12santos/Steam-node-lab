@@ -1,0 +1,64 @@
+{
+  "generatedAt": "2026-12-16T19:59:19.557Z",
+  "nodeVersion": "v26.15.0",
+  "limits": {
+    "cpus": "1.0",
+    "memory": "512m"
+  },
+  "results": [
+    {
+      "stack": "lv1-node-js/01-node-http",
+      "measuredAt": "2026-12-16T19:56:59.779Z",
+      "coldStartMs": 1421,
+      "idleRamMb": 19.15,
+      "loadAvgRamMb": 26.52,
+      "loadPeakRamMb": 31.86,
+      "imageSizeMb": 351
+    },
+    {
+      "stack": "lv1-node-js/02-express",
+      "measuredAt": "2026-12-16T19:57:29.643Z",
+      "coldStartMs": 1642,
+      "idleRamMb": 22.07,
+      "loadAvgRamMb": 27.68,
+      "loadPeakRamMb": 32.06,
+      "imageSizeMb": 361.9
+    },
+    {
+      "stack": "lv1-node-js/03-fastify",
+      "measuredAt": "2026-12-16T19:57:55.390Z",
+      "coldStartMs": 1731,
+      "idleRamMb": 32.12,
+      "loadAvgRamMb": 35.09,
+      "loadPeakRamMb": 36.7,
+      "imageSizeMb": 375.2
+    },
+    {
+      "stack": "lv2-typescript-ecosystems/01-fastify-ts",
+      "measuredAt": "2026-12-16T19:58:24.913Z",
+      "coldStartMs": 2871,
+      "idleRamMb": 35.34,
+      "loadAvgRamMb": 37.97,
+      "loadPeakRamMb": 40.12,
+      "imageSizeMb": 382.3
+    },
+    {
+      "stack": "lv2-typescript-ecosystems/02-hono-ts",
+      "measuredAt": "2026-12-16T19:58:50.683Z",
+      "coldStartMs": 1173,
+      "idleRamMb": 23.34,
+      "loadAvgRamMb": 30.93,
+      "loadPeakRamMb": 34.43,
+      "imageSizeMb": 367.7
+    },
+    {
+      "stack": "lv2-typescript-ecosystems/03-nestjs",
+      "measuredAt": "2026-12-16T19:59:18.982Z",
+      "coldStartMs": 3698,
+      "idleRamMb": 45.82,
+      "loadAvgRamMb": 52.63,
+      "loadPeakRamMb": 60.32,
+      "imageSizeMb": 418.3
+    }
+  ]
+}

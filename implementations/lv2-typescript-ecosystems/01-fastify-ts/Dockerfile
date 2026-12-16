@@ -2,7 +2,7 @@ FROM node:26-slim AS builder
 
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci --omit=dev --ignore-scripts
+RUN npm ci 
 
 COPY tsconfig.json ./
 COPY src ./src
@@ -13,7 +13,7 @@ FROM node:26-slim
 WORKDIR /app
 ENV NODE_ENV=production
 COPY package*.json ./
-RUN npm ci --omit=dev --ignore-scripts
+RUN npm ci --omit=dev
 
 COPY --from=builder /app/dist ./dist
 

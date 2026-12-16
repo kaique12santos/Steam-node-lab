@@ -1,0 +1,9 @@
+{
+  "name": "steam-node-lab-resource-profiler",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "profile": "node profile.mjs"
+  }
+}
