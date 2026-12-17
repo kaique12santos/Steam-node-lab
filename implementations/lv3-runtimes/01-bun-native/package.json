@@ -1,0 +1,9 @@
+{
+  "name": "steam-lab-lv3-bun-native",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun src/server.ts"
+  }
+}

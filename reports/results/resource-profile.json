@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T19:59:19.557Z",
+  "generatedAt": "2026-12-17T20:38:55.095Z",
   "nodeVersion": "v26.15.0",
   "limits": {
     "cpus": "1.0",
@@ -59,6 +59,15 @@
       "loadAvgRamMb": 52.63,
       "loadPeakRamMb": 60.32,
       "imageSizeMb": 418.3
+    },
+    {
+      "stack": "lv3-runtimes/01-bun-native",
+      "measuredAt": "2026-12-17T20:38:46.733Z",
+      "coldStartMs": 5211,
+      "idleRamMb": 3.87,
+      "loadAvgRamMb": 5.31,
+      "loadPeakRamMb": 6.01,
+      "imageSizeMb": 270.4
     }
   ]
 }

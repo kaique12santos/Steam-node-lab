@@ -92,8 +92,20 @@ npm run lab -- bench <caminho-stack>
 | Level 2 | `01-fastify-ts` | Node 26 (V8) | 273.34 req/s | 393 ms | 40.12 MB | 538 | [Ficha](./implementations/lv2-typescript-ecosystems/01-fastify-ts/README.md) |
 | Level 2 | `02-hono-ts` | Node 26 (V8) | 284.74 req/s | 471 ms | 34.43 MB | 405 | [Ficha](./implementations/lv2-typescript-ecosystems/02-hono-ts/README.md) |
 | Level 2 | `03-nestjs` | Node 26 (V8) | 167.74 req/s | 2021 ms | 60.32 MB | 501 | [Ficha](./implementations/lv2-typescript-ecosystems/03-nestjs/README.md) |
+| Level 3 | `01-bun-native` | Bun 1 (JSC) | 308.74 req/s | 324 ms | 6.01 MB | 403 | [Ficha](./implementations/lv3-runtimes/01-bun-native/README.md) |
+
 
 ## Métricas de DX (`04-dx-metrics`)
+
+| Level | Stack | Arquivos (`src/`) | SLOC | Linhas Totais | Deps | DevDeps | Pacotes (Lock) | Configs |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Level 1 | `01-node-http` | 8 | 351 | 427 | 0 | 0 | 0 | 2 |
+| Level 1 | `02-express` | 7 | 318 | 394 | 1 | 0 | 65 | 3 |
+| Level 1 | `03-fastify` | 7 | 365 | 439 | 1 | 0 | 48 | 3 |
+| Level 2 | `01-fastify-ts` | 6 | 538 | 625 | 3 | 2 | 53 | 4 |
+| Level 2 | `02-hono-ts` | 7 | 405 | 494 | 3 | 2 | 6 | 4 |
+| Level 2 | `03-nestjs` | 16 | 501 | 589 | 7 | 2 | 105 | 5 |
+| Level 3 | `01-bun-native` | 7 | 403 | 489 | 0 | 0 | 0 | 3 |
 
 ## Perfil de Recursos (`03-resource-profiler`)
 
@@ -107,3 +119,6 @@ npm run lab -- bench <caminho-stack>
 | Level 2 | `01-fastify-ts` | 2871 | 35.34 | 37.97 | 40.12 | 382.3 |
 | Level 2 | `02-hono-ts` | 1173 | 23.34 | 30.93 | 34.43 | 367.7 |
 | Level 2 | `03-nestjs` | 3698 | 45.82 | 52.63 | 60.32 | 418.3 |
+| Level 3 | `01-bun-native` | 5211 | 3.87 | 5.31 | 6.01 | 270.4 |
+
+

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T21:18:20.521Z",
+  "generatedAt": "2026-12-17T20:39:29.044Z",
   "nodeVersion": "v26.15.0",
   "results": [
     {
@@ -93,6 +93,21 @@
         "nest-cli.json",
         "package.json",
         "tsconfig.json"
+      ]
+    },
+    {
+      "stack": "lv3-runtimes/01-bun-native",
+      "sourceFiles": 7,
+      "sloc": 403,
+      "totalLines": 489,
+      "directDeps": 0,
+      "devDeps": 0,
+      "transitivePackages": 0,
+      "configFilesCount": 3,
+      "configFiles": [
+        ".dockerignore",
+        "Dockerfile",
+        "package.json"
       ]
     }
   ]
