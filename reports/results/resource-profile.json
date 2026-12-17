@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T20:38:55.095Z",
+  "generatedAt": "2026-12-17T21:12:15.316Z",
   "nodeVersion": "v26.15.0",
   "limits": {
     "cpus": "1.0",
@@ -68,6 +68,15 @@
       "loadAvgRamMb": 5.31,
       "loadPeakRamMb": 6.01,
       "imageSizeMb": 270.4
+    },
+    {
+      "stack": "lv3-runtimes/02-bun-hono",
+      "measuredAt": "2026-12-17T21:12:14.065Z",
+      "coldStartMs": 1117,
+      "idleRamMb": 6.75,
+      "loadAvgRamMb": 9.07,
+      "loadPeakRamMb": 9.94,
+      "imageSizeMb": 281.7
     }
   ]
 }

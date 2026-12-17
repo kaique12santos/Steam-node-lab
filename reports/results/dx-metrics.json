@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T20:39:29.044Z",
+  "generatedAt": "2026-12-17T21:12:23.522Z",
   "nodeVersion": "v26.15.0",
   "results": [
     {
@@ -103,6 +103,21 @@
       "directDeps": 0,
       "devDeps": 0,
       "transitivePackages": 0,
+      "configFilesCount": 3,
+      "configFiles": [
+        ".dockerignore",
+        "Dockerfile",
+        "package.json"
+      ]
+    },
+    {
+      "stack": "lv3-runtimes/02-bun-hono",
+      "sourceFiles": 7,
+      "sloc": 397,
+      "totalLines": 488,
+      "directDeps": 2,
+      "devDeps": 0,
+      "transitivePackages": 2,
       "configFilesCount": 3,
       "configFiles": [
         ".dockerignore",
