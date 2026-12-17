@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T21:12:15.316Z",
+  "generatedAt": "2026-12-17T21:43:23.167Z",
   "nodeVersion": "v26.15.0",
   "limits": {
     "cpus": "1.0",
@@ -77,6 +77,15 @@
       "loadAvgRamMb": 9.07,
       "loadPeakRamMb": 9.94,
       "imageSizeMb": 281.7
+    },
+    {
+      "stack": "lv3-runtimes/03-bun-elysia",
+      "measuredAt": "2026-12-17T21:43:22.578Z",
+      "coldStartMs": 1365,
+      "idleRamMb": 11.57,
+      "loadAvgRamMb": 16.48,
+      "loadPeakRamMb": 18.1,
+      "imageSizeMb": 281.8
     }
   ]
 }

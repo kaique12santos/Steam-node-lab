@@ -94,6 +94,8 @@ npm run lab -- bench <caminho-stack>
 | Level 2 | `03-nestjs` | Node 26 (V8) | 167.74 req/s | 2021 ms | 60.32 MB | 501 | [Ficha](./implementations/lv2-typescript-ecosystems/03-nestjs/README.md) |
 | Level 3 | `01-bun-native` | Bun 1 (JSC) | 308.74 req/s | 324 ms | 6.01 MB | 403 | [Ficha](./implementations/lv3-runtimes/01-bun-native/README.md) |
 | Level 3 | `02-bun-hono` | Bun 1 (JSC) | 317.87 req/s | 571 ms | 9.94 MB | 397 | [Ficha](./implementations/lv3-runtimes/02-bun-hono/README.md) |
+| Level 3 | `03-bun-elysia` | Bun 1 (JSC) | 203.47 req/s | 1115 ms | 18.10 MB | 408 | [Ficha](./implementations/lv3-runtimes/03-bun-elysia/README.md) |
+
 
 
 
@@ -109,6 +111,8 @@ npm run lab -- bench <caminho-stack>
 | Level 2 | `03-nestjs` | 16 | 501 | 589 | 7 | 2 | 105 | 5 |
 | Level 3 | `01-bun-native` | 7 | 403 | 489 | 0 | 0 | 0 | 3 |
 | Level 3 | `02-bun-hono` | 7 | 397 | 488 | 2 | 0 | 2 | 3 |
+| Level 3 | `03-bun-elysia` | 6 | 408 | 473 | 1 | 0 | 17 | 3 |
+
 
 
 ## Perfil de Recursos (`03-resource-profiler`)
@@ -125,6 +129,8 @@ npm run lab -- bench <caminho-stack>
 | Level 2 | `03-nestjs` | 3698 | 45.82 | 52.63 | 60.32 | 418.3 |
 | Level 3 | `01-bun-native` | 5211 | 3.87 | 5.31 | 6.01 | 270.4 |
 | Level 3 | `02-bun-hono` | 1117 | 6.75 | 9.07 | 9.94 | 281.7 |
+| Level 3 | `03-bun-elysia` | 1365 | 11.57 | 16.48 | 18.10 | 281.8 |
+
 
 
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T21:12:23.522Z",
+  "generatedAt": "2026-12-17T21:43:28.447Z",
   "nodeVersion": "v26.15.0",
   "results": [
     {
@@ -118,6 +118,21 @@
       "directDeps": 2,
       "devDeps": 0,
       "transitivePackages": 2,
+      "configFilesCount": 3,
+      "configFiles": [
+        ".dockerignore",
+        "Dockerfile",
+        "package.json"
+      ]
+    },
+    {
+      "stack": "lv3-runtimes/03-bun-elysia",
+      "sourceFiles": 6,
+      "sloc": 408,
+      "totalLines": 473,
+      "directDeps": 1,
+      "devDeps": 0,
+      "transitivePackages": 17,
       "configFilesCount": 3,
       "configFiles": [
         ".dockerignore",
