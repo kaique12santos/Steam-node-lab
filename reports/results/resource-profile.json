@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T21:43:23.167Z",
+  "generatedAt": "2026-12-28T22:27:44.311Z",
   "nodeVersion": "v26.15.0",
   "limits": {
     "cpus": "1.0",
@@ -8,84 +8,93 @@
   "results": [
     {
       "stack": "lv1-node-js/01-node-http",
-      "measuredAt": "2026-12-16T19:56:59.779Z",
-      "coldStartMs": 1421,
-      "idleRamMb": 19.15,
-      "loadAvgRamMb": 26.52,
-      "loadPeakRamMb": 31.86,
-      "imageSizeMb": 351
+      "measuredAt": "2026-12-28T22:19:34.931Z",
+      "coldStartMs": 2425,
+      "idleRamMb": 19.17,
+      "loadAvgRamMb": 26.87,
+      "loadPeakRamMb": 31.55,
+      "imageSizeMb": 341.7
     },
     {
       "stack": "lv1-node-js/02-express",
-      "measuredAt": "2026-12-16T19:57:29.643Z",
-      "coldStartMs": 1642,
-      "idleRamMb": 22.07,
-      "loadAvgRamMb": 27.68,
-      "loadPeakRamMb": 32.06,
-      "imageSizeMb": 361.9
+      "measuredAt": "2026-12-28T22:20:12.683Z",
+      "coldStartMs": 1706,
+      "idleRamMb": 22.45,
+      "loadAvgRamMb": 27.91,
+      "loadPeakRamMb": 32.58,
+      "imageSizeMb": 352.5
     },
     {
       "stack": "lv1-node-js/03-fastify",
-      "measuredAt": "2026-12-16T19:57:55.390Z",
-      "coldStartMs": 1731,
-      "idleRamMb": 32.12,
-      "loadAvgRamMb": 35.09,
-      "loadPeakRamMb": 36.7,
-      "imageSizeMb": 375.2
+      "measuredAt": "2026-12-28T22:20:50.301Z",
+      "coldStartMs": 2136,
+      "idleRamMb": 31.44,
+      "loadAvgRamMb": 33.62,
+      "loadPeakRamMb": 36.17,
+      "imageSizeMb": 365.9
     },
     {
       "stack": "lv2-typescript-ecosystems/01-fastify-ts",
-      "measuredAt": "2026-12-16T19:58:24.913Z",
-      "coldStartMs": 2871,
-      "idleRamMb": 35.34,
-      "loadAvgRamMb": 37.97,
-      "loadPeakRamMb": 40.12,
-      "imageSizeMb": 382.3
+      "measuredAt": "2026-12-28T22:21:41.568Z",
+      "coldStartMs": 2880,
+      "idleRamMb": 34.99,
+      "loadAvgRamMb": 38.08,
+      "loadPeakRamMb": 39.11,
+      "imageSizeMb": 373
     },
     {
       "stack": "lv2-typescript-ecosystems/02-hono-ts",
-      "measuredAt": "2026-12-16T19:58:50.683Z",
-      "coldStartMs": 1173,
-      "idleRamMb": 23.34,
-      "loadAvgRamMb": 30.93,
-      "loadPeakRamMb": 34.43,
-      "imageSizeMb": 367.7
+      "measuredAt": "2026-12-28T22:22:25.620Z",
+      "coldStartMs": 2443,
+      "idleRamMb": 22.93,
+      "loadAvgRamMb": 29.83,
+      "loadPeakRamMb": 36.53,
+      "imageSizeMb": 358.4
     },
     {
       "stack": "lv2-typescript-ecosystems/03-nestjs",
-      "measuredAt": "2026-12-16T19:59:18.982Z",
-      "coldStartMs": 3698,
-      "idleRamMb": 45.82,
-      "loadAvgRamMb": 52.63,
-      "loadPeakRamMb": 60.32,
-      "imageSizeMb": 418.3
+      "measuredAt": "2026-12-28T22:23:28.528Z",
+      "coldStartMs": 2985,
+      "idleRamMb": 41.47,
+      "loadAvgRamMb": 45.53,
+      "loadPeakRamMb": 49.8,
+      "imageSizeMb": 408.9
     },
     {
       "stack": "lv3-runtimes/01-bun-native",
-      "measuredAt": "2026-12-17T20:38:46.733Z",
-      "coldStartMs": 5211,
-      "idleRamMb": 3.87,
-      "loadAvgRamMb": 5.31,
-      "loadPeakRamMb": 6.01,
-      "imageSizeMb": 270.4
+      "measuredAt": "2026-12-28T22:24:36.671Z",
+      "coldStartMs": 1265,
+      "idleRamMb": 4.76,
+      "loadAvgRamMb": 6.36,
+      "loadPeakRamMb": 6.84,
+      "imageSizeMb": 358.3
     },
     {
       "stack": "lv3-runtimes/02-bun-hono",
-      "measuredAt": "2026-12-17T21:12:14.065Z",
-      "coldStartMs": 1117,
-      "idleRamMb": 6.75,
-      "loadAvgRamMb": 9.07,
-      "loadPeakRamMb": 9.94,
-      "imageSizeMb": 281.7
+      "measuredAt": "2026-12-28T22:25:05.653Z",
+      "coldStartMs": 1096,
+      "idleRamMb": 6.06,
+      "loadAvgRamMb": 8.63,
+      "loadPeakRamMb": 10.04,
+      "imageSizeMb": 369.7
     },
     {
       "stack": "lv3-runtimes/03-bun-elysia",
-      "measuredAt": "2026-12-17T21:43:22.578Z",
-      "coldStartMs": 1365,
-      "idleRamMb": 11.57,
-      "loadAvgRamMb": 16.48,
-      "loadPeakRamMb": 18.1,
-      "imageSizeMb": 281.8
+      "measuredAt": "2026-12-28T22:25:40.443Z",
+      "coldStartMs": 2132,
+      "idleRamMb": 10.88,
+      "loadAvgRamMb": 16.16,
+      "loadPeakRamMb": 20.91,
+      "imageSizeMb": 369.7
+    },
+    {
+      "stack": "lv3-runtimes/04-deno-hono",
+      "measuredAt": "2026-12-28T22:27:43.532Z",
+      "coldStartMs": 1146,
+      "idleRamMb": 17.63,
+      "loadAvgRamMb": 21.41,
+      "loadPeakRamMb": 24.04,
+      "imageSizeMb": 251.3
     }
   ]
 }

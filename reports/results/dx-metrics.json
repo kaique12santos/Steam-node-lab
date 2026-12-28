@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T21:43:28.447Z",
+  "generatedAt": "2026-12-28T22:14:31.419Z",
   "nodeVersion": "v26.15.0",
   "results": [
     {
@@ -138,6 +138,21 @@
         ".dockerignore",
         "Dockerfile",
         "package.json"
+      ]
+    },
+    {
+      "stack": "lv3-runtimes/04-deno-hono",
+      "sourceFiles": 7,
+      "sloc": 377,
+      "totalLines": 469,
+      "directDeps": 0,
+      "devDeps": 0,
+      "transitivePackages": 0,
+      "configFilesCount": 3,
+      "configFiles": [
+        ".dockerignore",
+        "Dockerfile",
+        "deno.json"
       ]
     }
   ]
