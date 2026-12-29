@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T22:27:44.311Z",
+  "generatedAt": "2026-12-29T18:58:58.856Z",
   "nodeVersion": "v26.15.0",
   "limits": {
     "cpus": "1.0",
@@ -95,6 +95,15 @@
       "loadAvgRamMb": 21.41,
       "loadPeakRamMb": 24.04,
       "imageSizeMb": 251.3
+    },
+    {
+      "stack": "lv4-fullstack-and-edge/01-nextjs-route-handlers",
+      "measuredAt": "2026-12-29T18:58:57.874Z",
+      "coldStartMs": 2733,
+      "idleRamMb": 47.61,
+      "loadAvgRamMb": 60.45,
+      "loadPeakRamMb": 69.38,
+      "imageSizeMb": 388.2
     }
   ]
 }

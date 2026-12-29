@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T22:14:31.419Z",
+  "generatedAt": "2026-12-29T18:59:21.577Z",
   "nodeVersion": "v26.15.0",
   "results": [
     {
@@ -153,6 +153,23 @@
         ".dockerignore",
         "Dockerfile",
         "deno.json"
+      ]
+    },
+    {
+      "stack": "lv4-fullstack-and-edge/01-nextjs-route-handlers",
+      "sourceFiles": 12,
+      "sloc": 447,
+      "totalLines": 553,
+      "directDeps": 3,
+      "devDeps": 3,
+      "transitivePackages": 71,
+      "configFilesCount": 5,
+      "configFiles": [
+        ".dockerignore",
+        "Dockerfile",
+        "next.config.mjs",
+        "package.json",
+        "tsconfig.json"
       ]
     }
   ]

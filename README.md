@@ -96,6 +96,8 @@ npm run lab -- bench <caminho-stack>
 | Level 3 | `02-bun-hono` | Bun 1 (JSC) | 317.87 req/s | 571 ms | 9.94 MB | 397 | [Ficha](./implementations/lv3-runtimes/02-bun-hono/README.md) |
 | Level 3 | `03-bun-elysia` | Bun 1 (JSC) | 203.47 req/s | 1115 ms | 18.10 MB | 408 | [Ficha](./implementations/lv3-runtimes/03-bun-elysia/README.md) |
 | Level 3 | `04-deno-hono` | Deno 2.9.10 (V8) | 264.87 req/s | 576 ms | 21.41 MB (pico 24.04 MB) | 1146 ms | [Ficha](./implementations/lv3-runtimes/04-deno-hono/README.md) |
+| Level 4 | `01-nextjs-route-handlers` | Node 26 + Next.js 16 | 94.80 req/s *(9 timeouts)* | 4302 ms | 60.45 MB (pico 69.38 MB) | 2733 ms | [Ficha](./implementations/lv4-fullstack-and-edge/01-nextjs-route-handlers/README.md) |
+
 
 
 
@@ -115,6 +117,8 @@ npm run lab -- bench <caminho-stack>
 | Level 3 | `02-bun-hono` | 7 | 397 | 488 | 2 | 0 | 2 | 3 |
 | Level 3 | `03-bun-elysia` | 6 | 408 | 473 | 1 | 0 | 17 | 3 |
 | Level 3 | `04-deno-hono` | 7 | 377 | 469 | 0* | 0 | 0* | 3 |
+| Level 4 | `01-nextjs-route-handlers` | 12 | 447 | 553 | 3 | 3 | 71 | 5 |
+
 
 
 
@@ -135,6 +139,9 @@ npm run lab -- bench <caminho-stack>
 | Level 3 | `02-bun-hono` | 1117 | 6.75 | 9.07 | 9.94 | 281.7 |
 | Level 3 | `03-bun-elysia` | 1365 | 11.57 | 16.48 | 18.10 | 281.8 |
 | Level 3 | `04-deno-hono` | 1146 ms | 17.63 MB | 21.41 MB | 24.04 MB | 251.3 MB |
+| Level 4 | `01-nextjs-route-handlers` | 2733 ms | 47.61 MB | 60.45 MB | 69.38 MB | 388.2 MB |
+
+
 
 
 
